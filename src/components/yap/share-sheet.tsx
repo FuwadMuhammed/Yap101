@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useScrollLock } from "@/lib/use-scroll-lock";
 import { cn } from "@/lib/utils";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yap101.vercel.app";
+import { SITE } from "@/lib/site";
 
 /** The post text: the day, the prompt, and a "Made with Yap101" line with our link. */
 /** Phones (touch screens) that can share files get the system share menu directly. */

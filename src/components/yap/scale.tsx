@@ -18,7 +18,7 @@ export function Scale({ label, value, onChange, low = "Calm", high = "Terrified"
             aria-checked={value === n}
             aria-label={`${n} out of 10`}
             onClick={() => onChange(value === n ? null : n)}
-            className={cn("tap h-9 min-w-0 rounded-full text-sm font-bold tabular-nums transition-colors", value === n ? "bg-ink text-white" : "bg-mist text-ink hover:bg-[#e2e6eb]")}
+            className={cn("tap h-11 min-w-0 rounded-full text-sm font-bold tabular-nums transition-colors", value === n ? "bg-ink text-white" : "bg-mist text-ink hover:bg-[#e2e6eb]")}
           >
             {n}
           </button>

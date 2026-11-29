@@ -10,7 +10,7 @@ const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"] });
 // Only the recording timer uses the mono font: load it there, not on every page.
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yap101.vercel.app";
+import { SITE } from "@/lib/site";
 const TITLE = "Yap101: learn to yap on camera";
 const DESCRIPTION = "Daily 60-second speaking practice for creators. Pick a goal, yap with a teleprompter, get a Yap score, keep your streak.";
 

@@ -102,6 +102,7 @@ export default function Admin() {
 
       {state.kind === "ok" && (
         <>
+          <h1 className="sr-only">Admin dashboard</h1>
           {state.data.sample && (
             <p className="bg-sun-soft mt-5 rounded-[16px] px-4 py-2.5 text-sm"><strong>Sample data.</strong> This local build has no database, so these numbers are made up.</p>
           )}
