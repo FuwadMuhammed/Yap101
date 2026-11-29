@@ -28,6 +28,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   // Read on the client after load: prerendering must not depend on the current date.
   const [today, setToday] = useState<string | null>(null);
+  // A failed load would otherwise leave every screen on its loading message; rethrown in render,
+  // it reaches app/error.tsx, whose "Try again" remounts this provider and loads again.
+  const [failed, setFailed] = useState<{ error: unknown } | null>(null);
 
   const refresh = useCallback(async () => {
     const [p, list] = await Promise.all([api.getProfile(), api.listYaps({ includeDeleted: true })]);
@@ -48,6 +51,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       setProfile(p);
       setYaps(list);
       setLoading(false);
+    }, (error) => {
+      if (active) setFailed({ error });
     });
     return () => {
       active = false;
@@ -71,6 +76,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     };
   }, [loading, profile, yaps, refresh, today]);
 
+  if (failed) throw failed.error;
   return <Ctx value={value}>{children}</Ctx>;
 }
 
